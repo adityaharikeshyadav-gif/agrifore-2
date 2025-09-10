@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agricultural Crop Prediction Design System - Earth & Growth Theme
+All colors MUST be HSL for semantic theming.
+*/
+
+@layer base {
+  :root {
+    --background: 45 15% 97%;
+    --foreground: 140 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 15% 15%;
+
+    --primary: 140 45% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 140 55% 45%;
+
+    --secondary: 45 25% 90%;
+    --secondary-foreground: 140 45% 25%;
+
+    --muted: 45 20% 94%;
+    --muted-foreground: 140 10% 45%;
+
+    --accent: 35 65% 55%;
+    --accent-foreground: 0 0% 98%;
+
+    --success: 120 50% 40%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 35 85% 55%;
+    --warning-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 45 20% 85%;
+    --input: 45 25% 92%;
+    --ring: 140 45% 35%;
+
+    /* Agricultural Gradients */
+    --gradient-earth: linear-gradient(135deg, hsl(35, 45%, 45%), hsl(140, 35%, 25%));
+    --gradient-growth: linear-gradient(180deg, hsl(140, 55%, 45%), hsl(140, 45%, 35%));
+    --gradient-sky: linear-gradient(180deg, hsl(200, 40%, 85%), hsl(45, 25%, 90%));
+    --gradient-harvest: linear-gradient(135deg, hsl(35, 65%, 55%), hsl(140, 55%, 45%));
+
+    /* Shadows */
+    --shadow-organic: 0 4px 20px hsl(140, 45%, 35% / 0.1);
+    --shadow-growth: 0 8px 32px hsl(140, 55%, 45% / 0.15);
+    --shadow-elevated: 0 12px 48px hsl(140, 45%, 25% / 0.2);
+
+    /* Transitions */
+    --transition-organic: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-growth: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 140 20% 8%;
+    --foreground: 45 15% 90%;
+
+    --card: 140 25% 12%;
+    --card-foreground: 45 15% 90%;
+
+    --popover: 140 25% 12%;
+    --popover-foreground: 45 15% 90%;
+
+    --primary: 140 55% 45%;
+    --primary-foreground: 140 20% 8%;
+    --primary-glow: 140 65% 55%;
+
+    --secondary: 140 15% 20%;
+    --secondary-foreground: 45 15% 85%;
+
+    --muted: 140 15% 18%;
+    --muted-foreground: 140 10% 55%;
+
+    --accent: 35 65% 55%;
+    --accent-foreground: 140 20% 8%;
+
+    --success: 120 50% 40%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 35 85% 55%;
+    --warning-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 140 20% 25%;
+    --input: 140 15% 22%;
+    --ring: 140 55% 45%;
+
+    /* Dark Mode Gradients */
+    --gradient-earth: linear-gradient(135deg, hsl(35, 35%, 25%), hsl(140, 25%, 15%));
+    --gradient-growth: linear-gradient(180deg, hsl(140, 45%, 35%), hsl(140, 35%, 25%));
+    --gradient-sky: linear-gradient(180deg, hsl(200, 20%, 25%), hsl(140, 15%, 20%));
+    --gradient-harvest: linear-gradient(135deg, hsl(35, 55%, 35%), hsl(140, 45%, 35%));
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
