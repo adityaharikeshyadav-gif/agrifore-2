@@ -1,0 +1,150 @@
+{
+  "fields": [
+    {
+      "id": "fld-1",
+      "name": "North Valley Plot A",
+      "crop": "Wheat",
+      "areaHa": 42.5,
+      "stage": "Flowering",
+      "healthScore": 92,
+      "moisture": 64,
+      "ph": 6.6,
+      "nitrogen": 78,
+      "phosphorus": 48,
+      "potassium": 52,
+      "predictedYield": 6.4,
+      "lastUpdated": "2026-12-09T08:30:00Z"
+    },
+    {
+      "id": "fld-2",
+      "name": "East Ridge Sector B",
+      "crop": "Corn",
+      "areaHa": 36,
+      "stage": "Vegetative",
+      "healthScore": 86,
+      "moisture": 58,
+      "ph": 6.3,
+      "nitrogen": 85,
+      "phosphorus": 54,
+      "potassium": 46,
+      "predictedYield": 8.9,
+      "lastUpdated": "2026-12-09T09:15:00Z"
+    },
+    {
+      "id": "fld-3",
+      "name": "South Creek Terrace",
+      "crop": "Soybeans",
+      "areaHa": 28,
+      "stage": "Pod Fill",
+      "healthScore": 79,
+      "moisture": 51,
+      "ph": 6.8,
+      "nitrogen": 62,
+      "phosphorus": 42,
+      "potassium": 58,
+      "predictedYield": 3.8,
+      "lastUpdated": "2026-12-09T07:45:00Z"
+    },
+    {
+      "id": "fld-4",
+      "name": "West Meadow Block D",
+      "crop": "Rice",
+      "areaHa": 50,
+      "stage": "Ripening",
+      "healthScore": 95,
+      "moisture": 76,
+      "ph": 6.1,
+      "nitrogen": 90,
+      "phosphorus": 50,
+      "potassium": 60,
+      "predictedYield": 7.2,
+      "lastUpdated": "2026-12-09T10:00:00Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk-101",
+      "title": "Inspect drip irrigation valves",
+      "category": "Irrigation",
+      "field": "North Valley Plot A",
+      "assignee": "Marcus Chen",
+      "priority": "high",
+      "status": "in_progress",
+      "dueDate": "2026-12-09",
+      "createdAt": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": "tsk-102",
+      "title": "Apply foliar nitrogen top-dressing",
+      "category": "Fertilization",
+      "field": "East Ridge Sector B",
+      "assignee": "Elena Rostova",
+      "priority": "high",
+      "status": "planned",
+      "dueDate": "2026-12-10",
+      "createdAt": "2026-12-08T11:30:00Z"
+    },
+    {
+      "id": "tsk-103",
+      "title": "Drone NDVI scouting & pest check",
+      "category": "Scouting",
+      "field": "South Creek Terrace",
+      "assignee": "David Kim",
+      "priority": "medium",
+      "status": "overdue",
+      "dueDate": "2026-12-07",
+      "createdAt": "2026-12-06T09:00:00Z"
+    },
+    {
+      "id": "tsk-104",
+      "title": "Calibrate combine harvester sensors",
+      "category": "Equipment",
+      "field": "West Meadow Block D",
+      "assignee": "Sarah Jenkins",
+      "priority": "medium",
+      "status": "completed",
+      "dueDate": "2026-12-08",
+      "createdAt": "2026-12-05T14:20:00Z"
+    },
+    {
+      "id": "tsk-105",
+      "title": "Soil pH & moisture probe sampling",
+      "category": "Soil Health",
+      "field": "North Valley Plot A",
+      "assignee": "Marcus Chen",
+      "priority": "low",
+      "status": "planned",
+      "dueDate": "2026-12-12",
+      "createdAt": "2026-12-09T08:00:00Z"
+    },
+    {
+      "id": "tsk-106",
+      "title": "Clear drainage canal sediment",
+      "category": "Maintenance",
+      "field": "West Meadow Block D",
+      "assignee": "Elena Rostova",
+      "priority": "high",
+      "status": "completed",
+      "dueDate": "2026-12-08",
+      "createdAt": "2026-12-07T16:00:00Z"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "prd-1",
+      "cropType": "Wheat",
+      "field": "North Valley Plot A",
+      "predictedYield": 6.42,
+      "confidence": 0.91,
+      "createdAt": "2026-12-09T08:35:00Z"
+    },
+    {
+      "id": "prd-2",
+      "cropType": "Corn",
+      "field": "East Ridge Sector B",
+      "predictedYield": 8.85,
+      "confidence": 0.88,
+      "createdAt": "2026-12-09T09:20:00Z"
+    }
+  ]
+}
