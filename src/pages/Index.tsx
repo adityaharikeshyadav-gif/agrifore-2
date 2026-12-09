@@ -36,7 +36,7 @@ import { ModelTraining } from '@/components/ModelTraining';
 import { TaskBoard } from '@/components/dashboard/TaskBoard';
 import { FieldsGrid } from '@/components/dashboard/FieldsGrid';
 import { CropPredictionModel } from '@/services/mlModel';
-import { PredictionInput, PredictionResult } from '@/services/cropData';
+import { generateCropData, PredictionInput, PredictionResult } from '@/services/cropData';
 import {
   api,
   FarmField,
@@ -95,6 +95,15 @@ const Index = () => {
 
   useEffect(() => {
     loadDashboardData();
+    // Auto-initialize pretrained Random Forest model on startup
+    try {
+      const pretrained = new CropPredictionModel();
+      const sampleData = generateCropData(300);
+      pretrained.train(sampleData);
+      setModel(pretrained);
+    } catch {
+      // Fallback: user can still train manually
+    }
   }, []);
 
   const handleCreateTask = async (task: Partial<FarmTask>) => {
@@ -210,9 +219,15 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F8F6] flex flex-col lg:flex-row text-slate-900">
+    <div
+      className="min-h-screen flex flex-col lg:flex-row text-slate-900 relative bg-cover bg-center bg-fixed"
+      style={{ backgroundImage: "url('/images/hero-agriculture.jpg')" }}
+    >
+      {/* Glassmorphic background overlay */}
+      <div className="fixed inset-0 bg-gradient-to-br from-[#F7F8F6]/85 via-[#F7F8F6]/75 to-[#E8EFEA]/80 backdrop-blur-[2px] pointer-events-none" />
+
       {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#143326] text-white flex flex-col shrink-0">
+      <aside className="relative z-10 w-full lg:w-64 bg-[#143326]/85 backdrop-blur-xl text-white flex flex-col shrink-0 border-r border-white/15">
         <div className="p-6 flex items-center gap-3 border-b border-white/10">
           <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
             <Sprout className="h-6 w-6 text-emerald-300" />
@@ -243,9 +258,9 @@ const Index = () => {
           })}
         </nav>
 
-        <div className="p-4 m-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+        <div className="p-4 m-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-emerald-100/70">Backend API</span>
+            <span className="text-emerald-100/80 font-medium">Backend API</span>
             <Badge
               variant="outline"
               className={
@@ -257,18 +272,25 @@ const Index = () => {
               {apiOnline ? 'Live' : 'Offline'}
             </Badge>
           </div>
-          <p className="text-[11px] text-emerald-100/60 leading-relaxed">
-            {apiOnline
-              ? 'Connected to AgroControl REST API on :3001'
-              : 'Run `npm run server` for live persistence.'}
+          <p className="text-[11px] font-mono text-emerald-200/90 break-all">
+            http://localhost:3001/api
           </p>
+          <p className="text-[10px] text-emerald-100/60 leading-relaxed">
+            Routes: /overview, /tasks, /fields, /ml/train, /ml/predict
+          </p>
+          <div className="pt-1 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span className="text-emerald-100/70">ML Model</span>
+            <span className="text-emerald-300 font-medium">
+              {model ? 'Pretrained Ready' : 'Not Loaded'}
+            </span>
+          </div>
         </div>
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="bg-white border-b border-slate-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <header className="bg-white/70 backdrop-blur-md border-b border-white/50 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input
