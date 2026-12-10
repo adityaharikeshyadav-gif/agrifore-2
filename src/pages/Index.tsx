@@ -229,9 +229,11 @@ const Index = () => {
       {/* Sidebar */}
       <aside className="relative z-10 w-full lg:w-64 bg-[#143326]/85 backdrop-blur-xl text-white flex flex-col shrink-0 border-r border-white/15">
         <div className="p-6 flex items-center gap-3 border-b border-white/10">
-          <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
-            <Sprout className="h-6 w-6 text-emerald-300" />
-          </div>
+          <img
+            src="/images/logo.jpg"
+            alt="AgroControl Logo"
+            className="h-10 w-10 rounded-xl object-cover border border-white/20 shadow-sm"
+          />
           <div>
             <h1 className="font-bold text-lg tracking-tight leading-none">AgroControl</h1>
             <p className="text-[11px] text-emerald-300/80 mt-1">Agri-Foresight Platform</p>
