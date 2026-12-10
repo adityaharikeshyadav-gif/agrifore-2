@@ -36,7 +36,7 @@ import { ModelTraining } from '@/components/ModelTraining';
 import { TaskBoard } from '@/components/dashboard/TaskBoard';
 import { FieldsGrid } from '@/components/dashboard/FieldsGrid';
 import { CropPredictionModel } from '@/services/mlModel';
-import { generateCropData, PredictionInput, PredictionResult } from '@/services/cropData';
+import { generateCropDataset, PredictionInput, PredictionResult } from '@/services/cropData';
 import {
   api,
   FarmField,
@@ -98,7 +98,7 @@ const Index = () => {
     // Auto-initialize pretrained Random Forest model on startup
     try {
       const pretrained = new CropPredictionModel();
-      const sampleData = generateCropData(300);
+      const sampleData = generateCropDataset(300);
       pretrained.train(sampleData);
       setModel(pretrained);
     } catch {
@@ -259,26 +259,7 @@ const Index = () => {
         </nav>
 
         <div className="p-4 m-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-2">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-emerald-100/80 font-medium">Backend API</span>
-            <Badge
-              variant="outline"
-              className={
-                apiOnline
-                  ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
-                  : 'border-amber-400/40 bg-amber-500/20 text-amber-200'
-              }
-            >
-              {apiOnline ? 'Live' : 'Offline'}
-            </Badge>
-          </div>
-          <p className="text-[11px] font-mono text-emerald-200/90 break-all">
-            http://localhost:3001/api
-          </p>
-          <p className="text-[10px] text-emerald-100/60 leading-relaxed">
-            Routes: /overview, /tasks, /fields, /ml/train, /ml/predict
-          </p>
-          <div className="pt-1 border-t border-white/10 flex items-center justify-between text-[11px]">
+          <div className="flex items-center justify-between text-[11px]">
             <span className="text-emerald-100/70">ML Model</span>
             <span className="text-emerald-300 font-medium">
               {model ? 'Pretrained Ready' : 'Not Loaded'}
